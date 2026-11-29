@@ -285,6 +285,41 @@ const recMrPairs = REC.filter((r) => r[2] !== null).map(([f, e, m]) => {
 // pairs whose English text the Marathi page does not carry (same code in both) must come first, so Marathi keys stay intact
 const recMr = applyAll(dropWedding(mrFull), recMrPairs, "reception Marathi");
 
+/* ---------- ALL EVENTS PAGES (/all/): the wedding + reception site with the pre-wedding functions added to the timeline ----------
+   Dates and times exactly as given by the family. Venues for these functions were not given, so none are shown.
+   29 Dec 2026 is a Tuesday (1 Jan 2027 is a Friday). */
+const ALL_EVENTS = [
+  { en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा." },
+  { en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा." },
+  { en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null },
+  { en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null },
+];
+const FN = '<h3 class="tl-fn" style="margin:0;font-weight:400">';
+const evMetaEn = (e) => `<p class="tl-meta"><span>${e.date}</span><i aria-hidden="true"></i><span>${e.day}</span>${e.time ? `<i aria-hidden="true"></i><span>${e.time}</span>` : ""}</p>`;
+const evMetaMr = (e) => `<p class="tl-meta"><span>${e.mdate}</span>${e.mtime ? `<i aria-hidden="true"></i><span>${e.mtime}</span>` : ""}</p>`;
+const evCards = ALL_EVENTS.map((e, i) => `        <li class="tl-item" data-observe>
+          <span class="tl-marker" aria-hidden="true">${i + 1}</span>
+          <article class="tl-card" data-reveal="rise3d">
+            ${FN}${e.en}</h3>
+            ${evMetaEn(e)}
+          </article>
+        </li>`).join("\n");
+const allBaseEn = BASE
+  .replace('<span class="tl-marker" aria-hidden="true">2</span>', '<span class="tl-marker" aria-hidden="true">6</span>')
+  .replace('<span class="tl-marker" aria-hidden="true">1</span>', '<span class="tl-marker" aria-hidden="true">5</span>')
+  .replace('<ol class="timeline">\n', (m) => m + evCards + "\n");
+if (!allBaseEn.includes(">Gondhal</h3>") || !allBaseEn.includes('aria-hidden="true">6</span>')) { console.error("all-events insertion failed"); process.exit(1); }
+const ALL = [
+  ['<title>Vedant &amp; Vrishali · Wedding Invitation</title>', '<title>Vedant &amp; Vrishali · Wedding Celebrations</title>', '<title>वेदांत 卐 वृषाली · विवाह सोहळा</title>'],
+  ['<meta property="og:title" content="Vedant &amp; Vrishali · Wedding Invitation">', '<meta property="og:title" content="Vedant &amp; Vrishali · Wedding Celebrations">', '<meta property="og:title" content="वेदांत 卐 वृषाली · विवाह सोहळा">'],
+  ['<span>Wedding &amp; Reception</span></span></h2>', '<span>Wedding Celebrations</span></span></h2>', '<span>विवाह सोहळा</span></span></h2>'],
+  ['<p class="sub" data-reveal="up" style="--d:.3s">1 – 2 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">29 December 2026 – 2 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">२९ डिसेंबर २०२६ ते २ जानेवारी २०२७</p>'],
+];
+const evMrPairs = ALL_EVENTS.flatMap((e) => [[`${FN}${e.en}</h3>`, `${FN}${e.mr}</h3>`], [evMetaEn(e), evMetaMr(e)]]);
+const allMrFull = applyAll(allBaseEn, [...MR, ...evMrPairs], "all-events Marathi");
+const allEn = stripMarks(applyAll(allBaseEn, ALL.map(([f, e]) => [f, e]), "all-events English"));
+const allMr = stripMarks(applyAll(allMrFull, ALL.map(([f, , m]) => { const b = mrOf(f); return [b[1], m, b[2]]; }), "all-events Marathi (titles)"));
+
 /* ---------- link previews, canonical URLs, search engines ---------- */
 const ICON = '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#5C2330" stroke="#C9A96A" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#E8D3A0">V&amp;V</text></svg>') + '">';
 const THEME_TAG = '<meta name="theme-color" content="#5C2330">';
@@ -299,6 +334,10 @@ const mustNot = (html, list, label) => { for (const m of list) if (html.includes
 const BRIDE_ONLY = ["7709806289", "Surali", "Warud"];
 mustHave(weddingEn, ["Vedant", "Vrishali", "(S/o Mrs. Priya &amp; Prof. Dr. Sanjay Tirathkar)", "(D/o. Mrs. Archana &amp; Mr. Subhash Gulhane)", "Silver Star Celebration Hall", "Shegaon-Rahatgaon Road, Amravati", "10:30 AM", "1 January 2027", "Lotus Inn Butterfly Lawn", "2 January 2027", "7:00 PM to 11:00 PM", "Sau. Priya &amp; Prof. Dr. Sanjay Tirathkar", "Inside Ambagate, Amravati", "With Regards: Sau. Priya &amp; Prof. Dr. Sanjay Tirathkar, Ambagate, Amravati", "919422838237", "9422838237", "Saptapadi"], "wedding English");
 mustNot(weddingEn, [...BRIDE_ONLY, "Photo Album"], "wedding English");
+mustHave(allEn, ["Gondhal", "Mehendi", "Sangeet", "29 December 2026", "6:00 PM", "7:00 PM", "30 December 2026", "31 December 2026", "10:30 AM", "Lotus Inn Butterfly Lawn", "Saptapadi"], "all-events English");
+mustNot(allEn, [...BRIDE_ONLY, "<!--@"], "all-events English");
+mustHave(allMr, ["गोंधळ", "मेहंदी", "संगीत", "२९ डिसेंबर २०२६", "३० डिसेंबर २०२६", "३१ डिसेंबर २०२६", "सप्तपदी"], "all-events Marathi");
+mustNot(allMr, [...BRIDE_ONLY, "<!--@", "Gondhal"], "all-events Marathi");
 mustHave(recEn, ["Vedant", "Vrishali", "Lotus Inn Butterfly Lawn", "Rahatgaon Ring Road, Amravati", "2 January 2027", "7:00 PM", "Saturday", "919422838237", "Ambagate, Amravati"], "reception English");
 mustNot(recEn, [...BRIDE_ONLY, "Silver Star", "Shegaon", "10:30", "Friday", "1 January 2027", 'id="saptapadi"', ">Saptapadi<", "Wedding Muhurat", "<!--@"], "reception English");
 mustHave(weddingMr, ["वेदांत", "वृषाली", "लोटस इन बटरफ्लाय लॉन", "सिल्वर स्टार सेलीब्रेशन हॉल", "9422838237"], "wedding Marathi");
@@ -310,6 +349,7 @@ mustNot(recMr, [...BRIDE_ONLY, "सिल्वर स्टार", "शेग�
 rmSync(OUT, { recursive: true, force: true });
 const SETS = [
   { dir: "", up: "../", img: ["og-en.jpg", "og-mr.jpg"], en: weddingEn, mr: weddingMr, title: "Vedant &amp; Vrishali · Wedding &amp; Reception Invitation · वेदांत 卐 वृषाली", desc: "Wedding: Friday, 1 January 2027 · 10:30 AM · Silver Star Celebration Hall, Amravati. Reception: Saturday, 2 January 2027 · 7:00 PM · Lotus Inn Butterfly Lawn, Amravati" },
+  { dir: "all/", up: "../../", img: ["og-en.jpg", "og-mr.jpg"], en: allEn, mr: allMr, title: "Vedant &amp; Vrishali · Wedding Celebrations · वेदांत 卐 वृषाली", desc: "29 December 2026 to 2 January 2027 · Gondhal, Mehendi, Haldi, Sangeet, Wedding (1 January 2027) and Reception (2 January 2027) · Amravati" },
   { dir: "rec/", up: "../../", img: ["og-reception-en.jpg", "og-reception-mr.jpg"], en: recEn, mr: recMr, title: "Vedant &amp; Vrishali · Reception Invitation · वेदांत 卐 वृषाली", desc: "Saturday, 2 January 2027 · 7:00 PM to 11:00 PM · Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati" },
 ];
 for (const s of SETS) {

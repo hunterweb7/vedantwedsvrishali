@@ -5,6 +5,7 @@ Invitation websites for Vedant & Vrishali, groom's side. One repository builds t
 | Site | English | Marathi |
 |---|---|---|
 | Wedding + Reception | `/en/` | `/ma/` |
+| All events (29 Dec to 2 Jan) | `/all/en/` | `/all/ma/` |
 | Reception only | `/rec/en/` | `/rec/ma/` |
 
 The root addresses `/` and `/rec/` open the last language the visitor chose, or the browser's language.
