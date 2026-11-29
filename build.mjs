@@ -289,7 +289,7 @@ const recMr = applyAll(dropWedding(mrFull), recMrPairs, "reception Marathi");
    Dates and times exactly as given by the family. Venues for these functions were not given, so none are shown.
    29 Dec 2026 is a Tuesday (1 Jan 2027 is a Friday). */
 const ALL_EVENTS = [
-  { en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा." },
+  { en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा.", venue: "At Home<br>&ldquo;Kesari&rdquo;, Ambagate, Amravati", mvenue: "निवासस्थान<br>&ldquo;केसरी&rdquo;, अंबागेट, अमरावती" },
   { en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा.", venue: "At Home<br>&ldquo;Kesari&rdquo;, Ambagate, Amravati", mvenue: "निवासस्थान<br>&ldquo;केसरी&rdquo;, अंबागेट, अमरावती" },
   { en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null, venue: "At Home<br>&ldquo;Kesari&rdquo;, Ambagate, Amravati", mvenue: "निवासस्थान<br>&ldquo;केसरी&rdquo;, अंबागेट, अमरावती" },
   { en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null, venue: "Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati", mvenue: "सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगांव रोड, अमरावती" },
