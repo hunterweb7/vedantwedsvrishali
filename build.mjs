@@ -289,10 +289,10 @@ const recMr = applyAll(dropWedding(mrFull), recMrPairs, "reception Marathi");
    Dates and times exactly as given by the family. Venues for these functions were not given, so none are shown.
    29 Dec 2026 is a Tuesday (1 Jan 2027 is a Friday). */
 const ALL_EVENTS = [
-  { en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा." },
-  { en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा." },
-  { en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null },
-  { en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null },
+  { art: "ev-gondhal", en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा." },
+  { art: "ev-mehendi", en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा." },
+  { art: "ev-haldi", en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null },
+  { art: "ev-sangeet", en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null },
 ];
 const FN = '<h3 class="tl-fn" style="margin:0;font-weight:400">';
 const evMetaEn = (e) => `<p class="tl-meta"><span>${e.date}</span><i aria-hidden="true"></i><span>${e.day}</span>${e.time ? `<i aria-hidden="true"></i><span>${e.time}</span>` : ""}</p>`;
@@ -300,6 +300,7 @@ const evMetaMr = (e) => `<p class="tl-meta"><span>${e.mdate}</span>${e.mtime ? `
 const evCards = ALL_EVENTS.map((e, i) => `        <li class="tl-item" data-observe>
           <span class="tl-marker" aria-hidden="true">${i + 1}</span>
           <article class="tl-card" data-reveal="rise3d">
+            <img class="tl-art" src="assets/flow/${e.art}.webp" width="1200" height="900" loading="lazy" decoding="async" alt="">
             ${FN}${e.en}</h3>
             ${evMetaEn(e)}
           </article>
