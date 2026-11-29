@@ -289,25 +289,63 @@ const recMr = applyAll(dropWedding(mrFull), recMrPairs, "reception Marathi");
    Dates and times exactly as given by the family. Venues for these functions were not given, so none are shown.
    29 Dec 2026 is a Tuesday (1 Jan 2027 is a Friday). */
 const ALL_EVENTS = [
-  { en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा." },
-  { en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा." },
-  { en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null },
-  { en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null },
+  { ic: "gondhal", en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा." },
+  { ic: "mehendi", en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा." },
+  { ic: "haldi", en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null },
+  { ic: "sangeet", en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null },
 ];
+const SV = (d) => `<span class="ev-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+const EV_ICON = {
+  gondhal: SV('<path d="M10 28h28c0 7-6 12-14 12s-14-5-14-12z"/><path d="M16 28c2-4 6-5 8-5s6 1 8 5"/><path d="M24 22c-3-3-2-7 0-10 2 3 3 7 0 10z" class="fl"/>'),
+  mehendi: SV('<path d="M24 6c6 6 8 12 6 18-1 5-4 8-6 12-2-4-5-7-6-12-2-6 0-12 6-18z"/><path d="M24 14c-2 4-2 8 0 12 2-4 2-8 0-12z"/><circle cx="24" cy="40" r="2"/>'),
+  haldi: SV('<path d="M16 14h16"/><path d="M18 14c-4 6-5 10-5 14 0 6 5 10 11 10s11-4 11-10c0-4-1-8-5-14"/><path d="M24 14V8"/><path d="M19 8c2 0 4 1 5 3 1-2 3-3 5-3-1 3-3 4-5 4s-4-1-5-4z" class="fl"/>'),
+  sangeet: SV('<path d="M19 33V12l16-4v21"/><circle cx="14" cy="34" r="5"/><circle cx="30" cy="30" r="5"/><path d="M19 18l16-4"/>'),
+  wedding: SV('<circle cx="18" cy="28" r="9"/><circle cx="30" cy="28" r="9"/><path d="M24 11l2 3-2 3-2-3z" class="fl"/>'),
+  reception: SV('<path d="M14 8h20c0 10-4 15-10 15S14 18 14 8z"/><path d="M24 23v15M16 40h16"/><path d="M14 13h20"/>'),
+};
+const ORN = '<span class="ev-orn" aria-hidden="true"><i></i></span>';
 const FN = '<h3 class="tl-fn" style="margin:0;font-weight:400">';
 const evMetaEn = (e) => `<p class="tl-meta"><span>${e.date}</span><i aria-hidden="true"></i><span>${e.day}</span>${e.time ? `<i aria-hidden="true"></i><span>${e.time}</span>` : ""}</p>`;
 const evMetaMr = (e) => `<p class="tl-meta"><span>${e.mdate}</span>${e.mtime ? `<i aria-hidden="true"></i><span>${e.mtime}</span>` : ""}</p>`;
 const evCards = ALL_EVENTS.map((e, i) => `        <li class="tl-item" data-observe>
           <span class="tl-marker" aria-hidden="true">${i + 1}</span>
           <article class="tl-card" data-reveal="rise3d">
+            ${EV_ICON[e.ic]}
             ${FN}${e.en}</h3>
+            ${ORN}
             ${evMetaEn(e)}
           </article>
         </li>`).join("\n");
-const allBaseEn = BASE
+const EV_CSS = `<style>
+.ev-all .tl-item{padding-bottom:30px}
+.ev-all .tl-item:last-child{padding-bottom:0}
+.ev-all .tl-card{overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.ev-all .tl-card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.75),transparent);transform:translateX(0) skewX(-18deg);opacity:0;pointer-events:none}
+.ev-all .tl-item.in .tl-card::after{animation:evShine 1.6s .5s ease-out 1 both}
+@keyframes evShine{0%{opacity:0;transform:translateX(0) skewX(-18deg)}20%{opacity:1}100%{opacity:0;transform:translateX(420%) skewX(-18deg)}}
+@media (hover:hover){.ev-all .tl-card:hover{transform:translateY(-6px)}}
+.ev-ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;color:var(--gold-d);background:radial-gradient(circle at 35% 30%,#FFFBF2,#F5E6C4);border:1.5px solid var(--gold);box-shadow:0 10px 22px -12px rgba(92,35,48,.55),inset 0 0 0 4px rgba(255,255,255,.55);animation:evFloat 4.5s ease-in-out infinite}
+.ev-ic svg{width:34px;height:34px}
+.ev-ic .fl{fill:currentColor;fill-opacity:.35}
+.ev-all .tl-item:nth-child(even) .ev-ic{animation-delay:-2.2s}
+@keyframes evFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ev-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 4px;width:min(220px,70%)}
+.ev-orn::before,.ev-orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ev-orn::after{transform:scaleX(-1)}
+.ev-orn i{width:8px;height:8px;background:var(--gold-d);transform:rotate(45deg);animation:evPulse 2.6s ease-in-out infinite}
+@keyframes evPulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.5)}}
+.ev-all .tl-marker::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--gold);opacity:0;animation:evRing 3s ease-out infinite;pointer-events:none}
+@keyframes evRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.ev-all .tl-fill{box-shadow:0 0 10px rgba(201,169,106,.7)}
+@media (max-width:600px){.ev-ic{width:56px;height:56px}.ev-ic svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.ev-ic,.ev-orn i,.ev-all .tl-marker::after,.ev-all .tl-item.in .tl-card::after{animation:none!important}.ev-all .tl-card{transition:none}}
+</style>`;const allBaseEn = BASE
   .replace('<span class="tl-marker" aria-hidden="true">2</span>', '<span class="tl-marker" aria-hidden="true">6</span>')
   .replace('<span class="tl-marker" aria-hidden="true">1</span>', '<span class="tl-marker" aria-hidden="true">5</span>')
-  .replace('<ol class="timeline">\n', (m) => m + evCards + "\n");
+  .replace('<ol class="timeline">\n', (m) => m.replace('timeline', 'timeline ev-all') + evCards + "\n")
+  .replace(FN + 'Wedding</h3>', EV_ICON.wedding + FN + 'Wedding</h3>')
+  .replace(FN + 'Welcome Reception &amp; Dinner</h3>', EV_ICON.reception + FN + 'Welcome Reception &amp; Dinner</h3>')
+  .replace('</head>', EV_CSS + '</head>');
 if (!allBaseEn.includes(">Gondhal</h3>") || !allBaseEn.includes('aria-hidden="true">6</span>')) { console.error("all-events insertion failed"); process.exit(1); }
 const ALL = [
   ['<title>Vedant &amp; Vrishali · Wedding Invitation</title>', '<title>Vedant &amp; Vrishali · Wedding Celebrations</title>', '<title>वेदांत 卐 वृषाली · विवाह सोहळा</title>'],
