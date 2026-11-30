@@ -25,14 +25,14 @@ const fixPaths = (h, up) =>
    .replace(/'(assets\/)/g, (m, a) => `'${up}${a}`);
 
 /* ---------- MARATHI TEXT ----------
-   From the printed Marathi cards: bride's side card (wedding wording, parents) and the reception card (स्वागत समारंभ व प्रितीभोज).
+   From the printed Marathi cards: bride's side card (wedding wording, parents) and the reception card (स्वागत समारंभ व प्रीतीभोज).
    Card front:  ॥शुभविवाह॥ · चि. वेदांत · चि.सौ.कां. वृषाली · शुक्रवार दि. ०१ जानेवारी २०२७ रोजी · सकाळी १० वा. ३० मि. · सस्नेह निमंत्रण
-   Inside:      स.न.वि.वि. आमचे येथे श्रीकृपेकरुन · चि. वेदांत: सौ. प्रिया व प्रा.डॉ.श्री. संजयराव तिरथकर, रा. अमरावती यांचे चिरंजीव
+   Inside:      आई तुळजाभवानी कृपेने · चि. वेदांत: सौ. प्रिया व प्रा.डॉ.श्री. संजयराव तिरथकर, रा. अमरावती यांचे चिरंजीव
                 चि.सौ.कां. वृषाली: सौ. अर्चना व श्री. सुभाषराव गुल्हाने, रा. सुरळी, जि. अमरावती, ह.मु. पुणे यांची कन्या
-                * विवाह मुहूर्त * मिती मार्गशीर्ष कृ.९ शके १९४८ / शुक्रवार दि. १जानेवारी २०२७ / सकाळी १०.३० वा.
-                * विवाहस्थळ * सिल्वर स्टार / सेलीब्रेशन हॉल / शेगाव-रहाटगांव रोड / अमरावती
-   Reception:   ।। स्वागत समारंभ व प्रितीभोज ।। शनिवार, दि. ०२ जानेवारी २०२७ · वेळ : सायंकाळी ०७ ते रात्री ११ वा. पर्यंत
-                स्थळ - लोटस इन बटरफ्लाय लॉन, रहाटगांव रिंग रोड, अमरावती · विनीत: प्रा.डॉ. संजय श्रीधरराव तिरथकर, सौ. प्रिया संजयराव तिरथकर
+                * विवाह मुहूर्त * मिती मार्गशीर्ष कृ. ९ शके १९४८ / शुक्रवार दि. ०१ जानेवारी २०२७ / सकाळी १० वा. ३० मि.
+                * विवाहस्थळ * सिल्वर स्टार / सेलीब्रेशन हॉल / शेगाव-रहाटगाव रोड / अमरावती
+   Reception:   ।। स्वागत समारंभ व प्रीतीभोज ।। शनिवार, दि. ०२ जानेवारी २०२७ · वेळ : सायंकाळी ०७ ते रात्री ११ वा. पर्यंत
+                स्थळ - लोटस इन बटरफ्लाय लॉन, रहाटगाव रिंग रोड, अमरावती · विनीत: प्रा.डॉ. संजय श्रीधरराव तिरथकर, सौ. प्रिया संजयराव तिरथकर
    Grandparent lines are left out on purpose (parents only).
    Not on any card, written by us (to be checked): the groom-side regards in Marathi, button/heading words, the English wording of the reception.
 ------------------------------------------------------------------------ */
@@ -41,9 +41,9 @@ const MR = [
   // document
   ['<html lang="en">', '<html lang="mr">'],
   ['<title>Vedant &amp; Vrishali · Wedding Invitation</title>', '<title>वेदांत 卐 वृषाली · शुभविवाह</title>'],
-  ['content="Wedding Invitation · Vedant with Vrishali · Friday, 1 January 2027, 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', 'content="शुभविवाह · चि. वेदांत व चि.सौ.कां. वृषाली · शुक्रवार दि. ०१ जानेवारी २०२७ रोजी सकाळी १० वा. ३० मि. · सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगांव रोड, अमरावती"'],
+  ['content="Wedding Invitation · Vedant with Vrishali · Friday, 1 January 2027, 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', 'content="शुभविवाह · चि. वेदांत व चि.सौ.कां. वृषाली · शुक्रवार दि. ०१ जानेवारी २०२७ रोजी सकाळी १० वा. ३० मि. · सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगाव रोड, अमरावती"'],
   ['<meta property="og:title" content="Vedant &amp; Vrishali · Wedding Invitation">', '<meta property="og:title" content="वेदांत 卐 वृषाली · शुभविवाह">'],
-  ['<meta property="og:description" content="Friday, 1 January 2027 · 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati">', '<meta property="og:description" content="शुक्रवार दि. ०१ जानेवारी २०२७ रोजी सकाळी १० वा. ३० मि. · सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगांव रोड, अमरावती">'],
+  ['<meta property="og:description" content="Friday, 1 January 2027 · 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati">', '<meta property="og:description" content="शुक्रवार दि. ०१ जानेवारी २०२७ रोजी सकाळी १० वा. ३० मि. · सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगाव रोड, अमरावती">'],
 
   // 5.1 gate
   ['aria-label="Wedding invitation of Vedant and Vrishali. Press Tap to Open."', 'aria-label="वेदांत व वृषाली यांचे शुभविवाह निमंत्रण. उघडण्यासाठी टॅप करा."'],
@@ -54,7 +54,7 @@ const MR = [
   // 5.2 hero
   ['aria-label="Vedant with Vrishali">', 'aria-label="वेदांत व वृषाली">'],
   ['<p class="bless" data-h style="--d:.2s">II Shree Ganeshaya Namah II</p>', '<p class="bless" data-h style="--d:.2s">।। श्री गणेशाय नमः ।।</p>'],
-  ['<p class="bless-mr" data-h style="--d:.35s">।। श्री गणेशाय नमः ।।</p>', '<p class="bless-mr" data-h style="--d:.35s">स.न.वि.वि. आमचे येथे श्रीकृपेकरुन</p>'],
+  ['<p class="bless-mr" data-h style="--d:.35s">।। श्री गणेशाय नमः ।।</p>', '<p class="bless-mr" data-h style="--d:.35s">आई तुळजाभवानी कृपेने</p>'],
   ['<h1 class="names" aria-label="Vedant with Vrishali">', '<h1 class="names" aria-label="चि. वेदांत व चि.सौ.कां. वृषाली">'],
   ['<span class="nm n1" aria-hidden="true">Vedant</span>', '<span class="nm n1" aria-hidden="true">वेदांत</span>'],
   ['<span class="nm with" aria-hidden="true">with</span>', `<span class="nm with" aria-hidden="true">${S}</span>`],
@@ -72,7 +72,7 @@ const MR = [
   ['<p class="sub" data-reveal="up" style="--d:.3s">Friday · 1 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">शुक्रवार दि. ०१ जानेवारी २०२७ रोजी</p>', 'all'],
   ['<span class="arch-names">Vedant<br>Vrishali</span>', '<span class="arch-names">वेदांत<br>वृषाली</span>'],
   ['<p class="c-bless">II Shree Ganeshaya Namah II</p>', '<p class="c-bless">।। श्री गणेशाय नमः ।।</p>'],
-  ['<p class="c-req">WE REQUEST YOUR GRACIOUS PRESENCE FOR THE WEDDING CEREMONY OF</p>', '<p class="c-req">स.न.वि.वि. आमचे येथे श्रीकृपेकरुन</p>'],
+  ['<p class="c-req">WE REQUEST YOUR GRACIOUS PRESENCE FOR THE WEDDING CEREMONY OF</p>', '<p class="c-req">आई तुळजाभवानी कृपेने</p>'],
   ['<p class="c-name">Vedant</p>', '<p class="c-name">चि. वेदांत</p>'],
   ['<p class="c-par">(S/o Mrs. Priya &amp; Prof. Dr. Sanjay Tirathkar)</p>', '<p class="c-par">सौ. प्रिया व प्रा.डॉ.श्री. संजयराव तिरथकर<br>रा. अमरावती यांचे चिरंजीव</p>'],
   ['<p class="c-with">with</p>', `<p class="c-with">${S}</p>`],
@@ -82,11 +82,11 @@ const MR = [
   ['<p class="b-title">Wedding Ceremony</p>', '<p class="b-title">विवाह मुहूर्त</p>'],
   ['<span class="b-side">Friday</span>', '<span class="b-side">शुक्रवार</span>'],
   ['<span class="b-main"><span>January</span><b>01</b><span>2027</span></span>', '<span class="b-main"><span>जानेवारी</span><b>१</b><span>२०२७</span></span>'],
-  ['<span class="b-side">10:30 AM</span>', '<span class="b-side">सकाळी १०.३० वा.</span>'],
+  ['<span class="b-side">10:30 AM</span>', '<span class="b-side">सकाळी १० वा. ३० मि.</span>'],
   ['<p class="b-vl">Venue</p>', '<p class="b-vl">विवाहस्थळ</p>'],
   ['<p class="b-venue">Silver Star Celebration Hall</p>', '<p class="b-venue">सिल्वर स्टार सेलीब्रेशन हॉल</p>'],
-  ['<p class="b-addr">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="b-addr">शेगाव-रहाटगांव रोड<br>अमरावती</p>'],
-  ['<p class="b-rl">With Regards:</p>', '<p class="b-rl">मिती मार्गशीर्ष कृ.९ शके १९४८</p>'],
+  ['<p class="b-addr">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="b-addr">शेगाव-रहाटगाव रोड<br>अमरावती</p>'],
+  ['<p class="b-rl">With Regards:</p>', '<p class="b-rl">मिती मार्गशीर्ष कृ. ९ शके १९४८</p>'],
   ['<p class="b-reg">Sau. Priya &amp; Prof. Dr. Sanjay Tirathkar</p>', '<p class="b-reg">स्वरुची भोज लग्नानंतर लगेच</p>'],
   ['<p class="b-reg2">Inside Ambagate, Amravati</p>', '<p class="b-reg2">सस्नेह निमंत्रण</p>'],
   ['<span id="turnTxt">Tap to turn</span>', '<span id="turnTxt">पत्रिका उलटा</span>'],
@@ -115,21 +115,21 @@ const MR = [
   ['<span class="cd-lab">Minutes</span>', '<span class="cd-lab">मिनिटे</span>'],
   ['<span class="cd-lab">Seconds</span>', '<span class="cd-lab">सेकंद</span>'],
   ['<p class="cd-done" id="cdDone" hidden>Just Married</p>', '<p class="cd-done" id="cdDone" hidden>शुभविवाह संपन्न</p>'],
-  ['<p class="cd-sub" data-reveal="up" style="--d:.4s">1 January 2027 · 10:30 AM IST</p>', '<p class="cd-sub" data-reveal="up" style="--d:.4s">शुक्रवार दि. १जानेवारी २०२७ · सकाळी १०.३० वा.</p>'],
+  ['<p class="cd-sub" data-reveal="up" style="--d:.4s">1 January 2027 · 10:30 AM IST</p>', '<p class="cd-sub" data-reveal="up" style="--d:.4s">शुक्रवार दि. ०१ जानेवारी २०२७ · सकाळी १० वा. ३० मि.</p>'],
 
   // 5.6 venue
   ['<p class="eyebrow" data-reveal="fade">Where to Find Us</p>', '<p class="eyebrow" data-reveal="fade">पत्ता</p>'],
   ['<span>Venue Details</span></span></h2>', '<span>विवाहस्थळ</span></span></h2>'],
   ['<p class="sub" data-reveal="up" style="--d:.3s">Silver Star Celebration Hall</p>', '<p class="sub" data-reveal="up" style="--d:.3s">सिल्वर स्टार सेलीब्रेशन हॉल</p>'],
-  ['<p class="v-lab">Date</p><p class="v-val">1 January 2027</p><p class="v-small">Friday</p>', '<p class="v-lab">दिनांक</p><p class="v-val">१जानेवारी २०२७</p><p class="v-small">शुक्रवार</p>'],
-  ['<p class="v-lab">Time</p><p class="v-val">10:30 AM</p><p class="v-small">IST</p>', '<p class="v-lab">वेळ</p><p class="v-val">सकाळी १०.३० वा.</p><p class="v-small">भारतीय वेळ</p>'],
-  ['<p class="v-lab">Venue</p><p class="v-val">Silver Star Celebration Hall</p><p class="v-small">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="v-lab">विवाहस्थळ</p><p class="v-val">सिल्वर स्टार सेलीब्रेशन हॉल</p><p class="v-small">शेगाव-रहाटगांव रोड, अमरावती</p>'],
+  ['<p class="v-lab">Date</p><p class="v-val">1 January 2027</p><p class="v-small">Friday</p>', '<p class="v-lab">दिनांक</p><p class="v-val">०१ जानेवारी २०२७</p><p class="v-small">शुक्रवार</p>'],
+  ['<p class="v-lab">Time</p><p class="v-val">10:30 AM</p><p class="v-small">IST</p>', '<p class="v-lab">वेळ</p><p class="v-val">सकाळी १० वा. ३० मि.</p><p class="v-small">भारतीय वेळ</p>'],
+  ['<p class="v-lab">Venue</p><p class="v-val">Silver Star Celebration Hall</p><p class="v-small">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="v-lab">विवाहस्थळ</p><p class="v-val">सिल्वर स्टार सेलीब्रेशन हॉल</p><p class="v-small">शेगाव-रहाटगाव रोड, अमरावती</p>'],
   ['<svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Calendar</button>', '<svg aria-hidden="true"><use href="#i-cal"/></svg>कॅलेंडरमध्ये जोडा</button>'],
   ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Get Directions</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>मार्ग पहा</a>'],
-  ['<h4>Wedding Muhurat</h4><p>Margashirsha Krishna 9, Shaka 1948<br>Friday, 1 January 2027<br>10:30 AM</p>', '<h4>* विवाह मुहूर्त *</h4><p class="dev" lang="mr">मिती मार्गशीर्ष कृ.९ शके १९४८<br>शुक्रवार दि. १जानेवारी २०२७<br>सकाळी १०.३० वा.</p>'],
-  ['<h4>Wedding Venue</h4><p>Silver Star<br>Celebration Hall<br>Shegaon-Rahatgaon Road<br>Amravati</p>', '<h4>* विवाहस्थळ *</h4><p class="dev" lang="mr">सिल्वर स्टार<br>सेलीब्रेशन हॉल<br>शेगाव-रहाटगांव रोड<br>अमरावती</p>'],
-  ['&amp;hl=en&amp;output=embed" title="Google Maps: Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', '&amp;hl=mr&amp;output=embed" title="Google नकाशा: सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगांव रोड, अमरावती"'],
-  ['<span class="map-label">Silver Star Celebration Hall</span><span class="map-addr">Shegaon-Rahatgaon Road, Amravati</span>', '<span class="map-label">सिल्वर स्टार सेलीब्रेशन हॉल</span><span class="map-addr">शेगाव-रहाटगांव रोड, अमरावती</span>'],
+  ['<h4>Wedding Muhurat</h4><p>Margashirsha Krishna 9, Shaka 1948<br>Friday, 1 January 2027<br>10:30 AM</p>', '<h4>* विवाह मुहूर्त *</h4><p class="dev" lang="mr">मिती मार्गशीर्ष कृ. ९ शके १९४८<br>शुक्रवार दि. ०१ जानेवारी २०२७<br>सकाळी १० वा. ३० मि.</p>'],
+  ['<h4>Wedding Venue</h4><p>Silver Star<br>Celebration Hall<br>Shegaon-Rahatgaon Road<br>Amravati</p>', '<h4>* विवाहस्थळ *</h4><p class="dev" lang="mr">सिल्वर स्टार<br>सेलीब्रेशन हॉल<br>शेगाव-रहाटगाव रोड<br>अमरावती</p>'],
+  ['&amp;hl=en&amp;output=embed" title="Google Maps: Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', '&amp;hl=mr&amp;output=embed" title="Google नकाशा: सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगाव रोड, अमरावती"'],
+  ['<span class="map-label">Silver Star Celebration Hall</span><span class="map-addr">Shegaon-Rahatgaon Road, Amravati</span>', '<span class="map-label">सिल्वर स्टार सेलीब्रेशन हॉल</span><span class="map-addr">शेगाव-रहाटगाव रोड, अमरावती</span>'],
   ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps मध्ये उघडा</a>'],
 
   // 5.7 events (wedding + reception)
@@ -137,11 +137,11 @@ const MR = [
   ['<span>Wedding &amp; Reception</span></span></h2>', '<span>विवाह व स्वागत समारंभ</span></span></h2>'],
   ['<p class="sub" data-reveal="up" style="--d:.3s">1 – 2 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">१ ते २ जानेवारी २०२७</p>'],
   ['<h3 class="tl-fn" style="margin:0;font-weight:400">Wedding</h3>', '<h3 class="tl-fn" style="margin:0;font-weight:400">शुभविवाह</h3>'],
-  ['<p class="tl-meta"><span>1 January 2027</span><i aria-hidden="true"></i><span>Friday</span><i aria-hidden="true"></i><span>10:30 AM</span></p>', '<p class="tl-meta"><span>शुक्रवार दि. १जानेवारी २०२७</span><i aria-hidden="true"></i><span>सकाळी १०.३० वा.</span></p>'],
-  ['<p class="tl-venue">Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati</p>', '<p class="tl-venue">सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगांव रोड, अमरावती</p>'],
-  ['<h3 class="tl-fn" style="margin:0;font-weight:400">Welcome Reception &amp; Dinner</h3>', '<h3 class="tl-fn" style="margin:0;font-weight:400">स्वागत समारंभ व प्रितीभोज</h3>'],
+  ['<p class="tl-meta"><span>1 January 2027</span><i aria-hidden="true"></i><span>Friday</span><i aria-hidden="true"></i><span>10:30 AM</span></p>', '<p class="tl-meta"><span>शुक्रवार दि. ०१ जानेवारी २०२७</span><i aria-hidden="true"></i><span>सकाळी १० वा. ३० मि.</span></p>'],
+  ['<p class="tl-venue">Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati</p>', '<p class="tl-venue">सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगाव रोड, अमरावती</p>'],
+  ['<h3 class="tl-fn" style="margin:0;font-weight:400">Welcome Reception &amp; Dinner</h3>', '<h3 class="tl-fn" style="margin:0;font-weight:400">स्वागत समारंभ व प्रीतीभोज</h3>'],
   ['<p class="tl-meta"><span>2 January 2027</span><i aria-hidden="true"></i><span>Saturday</span><i aria-hidden="true"></i><span>7:00 PM to 11:00 PM</span></p>', '<p class="tl-meta"><span>शनिवार, दि. ०२ जानेवारी २०२७</span><i aria-hidden="true"></i><span>सायंकाळी ०७ ते रात्री ११ वा. पर्यंत</span></p>'],
-  ['<p class="tl-venue">Lotus Inn Butterfly Lawn<br>Rahatgaon Ring Road, Amravati</p>', '<p class="tl-venue">लोटस इन बटरफ्लाय लॉन<br>रहाटगांव रिंग रोड, अमरावती</p>'],
+  ['<p class="tl-venue">Lotus Inn Butterfly Lawn<br>Rahatgaon Ring Road, Amravati</p>', '<p class="tl-venue">लोटस इन बटरफ्लाय लॉन<br>रहाटगाव रिंग रोड, अमरावती</p>'],
   ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>मार्ग पहा</a>', 'all'],
 
   // 5.16 saptapadi
@@ -168,9 +168,9 @@ const MR = [
   ['<p class="f-bo" data-reveal="fade">Blessings Only</p>', '<p class="f-bo" data-reveal="fade">आहेर पध्दत पुर्णतः बंद....आपली उपस्थिती व आशिर्वादच अमुल्य....</p>'],
   ['<span>Vedant <span class="amp">&amp;</span> Vrishali</span>', `<span>वेदांत <span class="amp">${S}</span> वृषाली</span>`],
   ['<p class="f-date" data-reveal="up">Friday · 1 January 2027 · 10:30 AM</p>', '<p class="f-date" data-reveal="up">शुक्रवार दि. ०१ जानेवारी २०२७ रोजी · सकाळी १० वा. ३० मि.</p>'],
-  ['<p class="f-venue" data-reveal="up" style="--d:.1s">Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगांव रोड, अमरावती</p>'],
+  ['<p class="f-venue" data-reveal="up" style="--d:.1s">Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगाव रोड, अमरावती</p>'],
   ['<p class="f-date" data-reveal="up" style="--d:.15s">Reception · Saturday · 2 January 2027 · 7:00 PM to 11:00 PM</p>', '<p class="f-date" data-reveal="up" style="--d:.15s">स्वागत समारंभ · शनिवार, दि. ०२ जानेवारी २०२७ · सायंकाळी ०७ ते रात्री ११ वा. पर्यंत</p>'],
-  ['<p class="f-venue" data-reveal="up" style="--d:.18s">Lotus Inn Butterfly Lawn<br>Rahatgaon Ring Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.18s">लोटस इन बटरफ्लाय लॉन<br>रहाटगांव रिंग रोड, अमरावती</p>'],
+  ['<p class="f-venue" data-reveal="up" style="--d:.18s">Lotus Inn Butterfly Lawn<br>Rahatgaon Ring Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.18s">लोटस इन बटरफ्लाय लॉन<br>रहाटगाव रिंग रोड, अमरावती</p>'],
   ['<p class="f-reg" data-reveal="up" style="--d:.2s">With Regards: Sau. Priya &amp; Prof. Dr. Sanjay Tirathkar, Ambagate, Amravati</p>', '<p class="f-reg" data-reveal="up" style="--d:.2s">सस्नेह निमंत्रण<br>सौ. प्रिया व प्रा.डॉ. संजयराव तिरथकर<br>अंबागेट, अमरावती</p>'],
   ['https://wa.me/919422838237?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Vedant%20and%20Vrishali.', 'https://wa.me/919422838237?text=' + encodeURIComponent(WA_MR)],
   ['<svg aria-hidden="true"><use href="#i-chat"/></svg>RSVP on WhatsApp</a>', '<svg aria-hidden="true"><use href="#i-chat"/></svg>व्हॉट्सॲपवर कळवा</a>'],
@@ -184,7 +184,7 @@ const MR = [
   ['aria-label="Previous photo"', 'aria-label="मागील फोटो"'],
   ['aria-label="Next photo"', 'aria-label="पुढील फोटो"'],
   ["'SUMMARY:' + icsEscape('Wedding · Vedant & Vrishali')", "'SUMMARY:' + icsEscape('शुभविवाह · वेदांत व वृषाली')"],
-  ["'LOCATION:' + icsEscape('Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati')", "'LOCATION:' + icsEscape('सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगांव रोड, अमरावती (Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati)')"],
+  ["'LOCATION:' + icsEscape('Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati')", "'LOCATION:' + icsEscape('सिल्वर स्टार सेलीब्रेशन हॉल, शेगाव-रहाटगाव रोड, अमरावती (Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati)')"],
   ["const desc = 'Blessings Only'", "const desc = 'आहेर पध्दत पुर्णतः बंद....आपली उपस्थिती व आशिर्वादच अमुल्य....'"],
 ];
 
@@ -195,23 +195,23 @@ const MR = [
 const RECEPTION_MAPS = "https://www.google.com/maps/search/?api=1&query=Lotus+Inn+Butterfly+Lawn%2C+Rahatgaon+Ring+Road%2C+Amravati";
 const REC = [
   ['<title>Vedant &amp; Vrishali · Wedding Invitation</title>', '<title>Vedant &amp; Vrishali · Reception Invitation</title>', '<title>वेदांत 卐 वृषाली · स्वागत समारंभ</title>'],
-  ['content="Wedding Invitation · Vedant with Vrishali · Friday, 1 January 2027, 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', 'content="Welcome Reception · Vedant with Vrishali · Saturday, 2 January 2027, 7:00 PM to 11:00 PM · Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati"', 'content="स्वागत समारंभ · चि. वेदांत व चि.सौ.कां. वृषाली · शनिवार, दि. ०२ जानेवारी २०२७ · सायंकाळी ०७ ते रात्री ११ वा. पर्यंत · लोटस इन बटरफ्लाय लॉन, रहाटगांव रिंग रोड, अमरावती"'],
+  ['content="Wedding Invitation · Vedant with Vrishali · Friday, 1 January 2027, 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', 'content="Welcome Reception · Vedant with Vrishali · Saturday, 2 January 2027, 7:00 PM to 11:00 PM · Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati"', 'content="स्वागत समारंभ · चि. वेदांत व चि.सौ.कां. वृषाली · शनिवार, दि. ०२ जानेवारी २०२७ · सायंकाळी ०७ ते रात्री ११ वा. पर्यंत · लोटस इन बटरफ्लाय लॉन, रहाटगाव रिंग रोड, अमरावती"'],
   ['<meta property="og:title" content="Vedant &amp; Vrishali · Wedding Invitation">', '<meta property="og:title" content="Vedant &amp; Vrishali · Reception Invitation">', '<meta property="og:title" content="वेदांत 卐 वृषाली · स्वागत समारंभ">'],
-  ['<meta property="og:description" content="Friday, 1 January 2027 · 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati">', '<meta property="og:description" content="Saturday, 2 January 2027 · 7:00 PM to 11:00 PM · Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati">', '<meta property="og:description" content="शनिवार, दि. ०२ जानेवारी २०२७ · सायंकाळी ०७ ते रात्री ११ वा. पर्यंत · लोटस इन बटरफ्लाय लॉन, रहाटगांव रिंग रोड, अमरावती">'],
+  ['<meta property="og:description" content="Friday, 1 January 2027 · 10:30 AM · Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati">', '<meta property="og:description" content="Saturday, 2 January 2027 · 7:00 PM to 11:00 PM · Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati">', '<meta property="og:description" content="शनिवार, दि. ०२ जानेवारी २०२७ · सायंकाळी ०७ ते रात्री ११ वा. पर्यंत · लोटस इन बटरफ्लाय लॉन, रहाटगाव रिंग रोड, अमरावती">'],
   ['aria-label="Wedding invitation of Vedant and Vrishali. Press Tap to Open."', 'aria-label="Reception invitation of Vedant and Vrishali. Press Tap to Open."', 'aria-label="वेदांत व वृषाली यांचे स्वागत समारंभ निमंत्रण. उघडण्यासाठी टॅप करा."'],
   ['<p class="hero-sub" data-h style="--d:2.3s">Wedding Invitation</p>', '<p class="hero-sub" data-h style="--d:2.3s">Welcome Reception</p>', '<p class="hero-sub" data-h style="--d:2.3s">॥ स्वागत समारंभ ॥</p>'],
   ['<p class="hero-date" data-h style="--d:2.5s"><span>Friday</span><i aria-hidden="true"></i><span>1 January 2027</span><i aria-hidden="true"></i><span>10:30 AM</span></p>', '<p class="hero-date" data-h style="--d:2.5s"><span>Saturday</span><i aria-hidden="true"></i><span>2 January 2027</span><i aria-hidden="true"></i><span>7:00 PM</span></p>', '<p class="hero-date" data-h style="--d:2.5s"><span>शनिवार, दि. ०२ जानेवारी २०२७</span><i aria-hidden="true"></i><span>सायंकाळी ०७ ते रात्री ११ वा. पर्यंत</span></p>'],
   ['<span>Wedding Ceremony</span></span></h2>', '<span>Welcome Reception</span></span></h2>', '<span>॥&nbsp;स्वागत&nbsp;समारंभ&nbsp;॥</span></span></h2>'],
   ['<p class="sub" data-reveal="up" style="--d:.3s">Friday · 1 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">Saturday · 2 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">शनिवार, दि. ०२ जानेवारी २०२७</p>'],
   ['<p class="sub" data-reveal="up" style="--d:.3s">1 – 2 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">Saturday · 2 January 2027</p>', '<p class="sub" data-reveal="up" style="--d:.3s">शनिवार, दि. ०२ जानेवारी २०२७</p>'],
-  ['<p class="c-req">WE REQUEST YOUR GRACIOUS PRESENCE FOR THE WEDDING CEREMONY OF</p>', '<p class="c-req">WE REQUEST YOUR GRACIOUS PRESENCE AT THE WELCOME RECEPTION OF</p>', '<p class="c-req">॥ स्वागत समारंभ व प्रितीभोज ॥</p>'],
+  ['<p class="c-req">WE REQUEST YOUR GRACIOUS PRESENCE FOR THE WEDDING CEREMONY OF</p>', '<p class="c-req">WE REQUEST YOUR GRACIOUS PRESENCE AT THE WELCOME RECEPTION OF</p>', '<p class="c-req">॥ स्वागत समारंभ व प्रीतीभोज ॥</p>'],
   ['<p class="c-bo">BLESSINGS ONLY</p>', '<p class="c-bo">KINDLY ATTEND AND BLESS THE COUPLE</p>', '<p class="c-bo">यांच्या विवाह प्रित्यर्थ आयोजित स्वागत समारंभ व स्वरूची भोजनास उपस्थित राहून वधू-वरास शुभाशिर्वाद द्यावे ही विनंती.</p>'],
-  ['<p class="b-title">Wedding Ceremony</p>', '<p class="b-title">Welcome Reception &amp; Dinner</p>', '<p class="b-title">स्वागत समारंभ व प्रितीभोज</p>'],
+  ['<p class="b-title">Wedding Ceremony</p>', '<p class="b-title">Welcome Reception &amp; Dinner</p>', '<p class="b-title">स्वागत समारंभ व प्रीतीभोज</p>'],
   ['<span class="b-side">Friday</span>', '<span class="b-side">Saturday</span>', '<span class="b-side">शनिवार</span>'],
   ['<span class="b-main"><span>January</span><b>01</b><span>2027</span></span>', '<span class="b-main"><span>January</span><b>02</b><span>2027</span></span>', '<span class="b-main"><span>जानेवारी</span><b>२</b><span>२०२७</span></span>'],
   ['<span class="b-side">10:30 AM</span>', '<span class="b-side">7:00 PM<br>to 11:00 PM</span>', '<span class="b-side">सायंकाळी ०७ ते<br>रात्री ११ वा.</span>'],
   ['<p class="b-venue">Silver Star Celebration Hall</p>', '<p class="b-venue">Lotus Inn Butterfly Lawn</p>', '<p class="b-venue">लोटस इन बटरफ्लाय लॉन</p>'],
-  ['<p class="b-addr">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="b-addr">Rahatgaon Ring Road, Amravati</p>', '<p class="b-addr">रहाटगांव रिंग रोड<br>अमरावती</p>'],
+  ['<p class="b-addr">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="b-addr">Rahatgaon Ring Road, Amravati</p>', '<p class="b-addr">रहाटगाव रिंग रोड<br>अमरावती</p>'],
   ['<p class="b-vl">Venue</p>', null, '<p class="b-vl">स्थळ</p>'],
   ['<p class="b-rl">With Regards:</p>', null, '<p class="b-rl">विनीत</p>'],
   ['<p class="b-reg">Sau. Priya &amp; Prof. Dr. Sanjay Tirathkar</p>', null, '<p class="b-reg">प्रा.डॉ. संजय श्रीधरराव तिरथकर</p>'],
@@ -221,17 +221,17 @@ const REC = [
   ['<p class="sub" data-reveal="up" style="--d:.3s">Silver Star Celebration Hall</p>', '<p class="sub" data-reveal="up" style="--d:.3s">Lotus Inn Butterfly Lawn</p>', '<p class="sub" data-reveal="up" style="--d:.3s">लोटस इन बटरफ्लाय लॉन</p>'],
   ['<p class="v-lab">Date</p><p class="v-val">1 January 2027</p><p class="v-small">Friday</p>', '<p class="v-lab">Date</p><p class="v-val">2 January 2027</p><p class="v-small">Saturday</p>', '<p class="v-lab">दिनांक</p><p class="v-val">२ जानेवारी २०२७</p><p class="v-small">शनिवार</p>'],
   ['<p class="v-lab">Time</p><p class="v-val">10:30 AM</p><p class="v-small">IST</p>', '<p class="v-lab">Time</p><p class="v-val">7:00 PM</p><p class="v-small">to 11:00 PM IST</p>', '<p class="v-lab">वेळ</p><p class="v-val">सायं. ०७ वा.</p><p class="v-small">रात्री ११ वा. पर्यंत</p>'],
-  ['<p class="v-lab">Venue</p><p class="v-val">Silver Star Celebration Hall</p><p class="v-small">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="v-lab">Venue</p><p class="v-val">Lotus Inn Butterfly Lawn</p><p class="v-small">Rahatgaon Ring Road, Amravati</p>', '<p class="v-lab">स्थळ</p><p class="v-val">लोटस इन बटरफ्लाय लॉन</p><p class="v-small">रहाटगांव रिंग रोड, अमरावती</p>'],
+  ['<p class="v-lab">Venue</p><p class="v-val">Silver Star Celebration Hall</p><p class="v-small">Shegaon-Rahatgaon Road, Amravati</p>', '<p class="v-lab">Venue</p><p class="v-val">Lotus Inn Butterfly Lawn</p><p class="v-small">Rahatgaon Ring Road, Amravati</p>', '<p class="v-lab">स्थळ</p><p class="v-val">लोटस इन बटरफ्लाय लॉन</p><p class="v-small">रहाटगाव रिंग रोड, अमरावती</p>'],
   ['<h4>Wedding Muhurat</h4><p>Margashirsha Krishna 9, Shaka 1948<br>Friday, 1 January 2027<br>10:30 AM</p>', '<h4>Reception Time</h4><p>Saturday, 2 January 2027<br>7:00 PM to 11:00 PM</p>', '<h4>* स्वागत समारंभ *</h4><p class="dev" lang="mr">शनिवार, दि. २ जानेवारी २०२७<br>सायंकाळी ०७ ते रात्री ११ वा. पर्यंत</p>'],
-  ['<h4>Wedding Venue</h4><p>Silver Star<br>Celebration Hall<br>Shegaon-Rahatgaon Road<br>Amravati</p>', '<h4>Reception Venue</h4><p>Lotus Inn<br>Butterfly Lawn<br>Rahatgaon Ring Road<br>Amravati</p>', '<h4>* स्थळ *</h4><p class="dev" lang="mr">लोटस इन<br>बटरफ्लाय लॉन<br>रहाटगांव रिंग रोड<br>अमरावती</p>'],
+  ['<h4>Wedding Venue</h4><p>Silver Star<br>Celebration Hall<br>Shegaon-Rahatgaon Road<br>Amravati</p>', '<h4>Reception Venue</h4><p>Lotus Inn<br>Butterfly Lawn<br>Rahatgaon Ring Road<br>Amravati</p>', '<h4>* स्थळ *</h4><p class="dev" lang="mr">लोटस इन<br>बटरफ्लाय लॉन<br>रहाटगाव रिंग रोड<br>अमरावती</p>'],
   ['maps?q=Silver+Star+Celebration+Hall,+Shegaon-Rahatgaon+Road,+Amravati&amp;z=16', 'maps?q=Lotus+Inn+Butterfly+Lawn,+Rahatgaon+Ring+Road,+Amravati&amp;z=16', true],
-  ['&amp;hl=en&amp;output=embed" title="Google Maps: Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', '&amp;hl=en&amp;output=embed" title="Google Maps: Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati"', '&amp;hl=mr&amp;output=embed" title="Google नकाशा: लोटस इन बटरफ्लाय लॉन, रहाटगांव रिंग रोड, अमरावती"'],
-  ['<span class="map-label">Silver Star Celebration Hall</span><span class="map-addr">Shegaon-Rahatgaon Road, Amravati</span>', '<span class="map-label">Lotus Inn Butterfly Lawn</span><span class="map-addr">Rahatgaon Ring Road, Amravati</span>', '<span class="map-label">लोटस इन बटरफ्लाय लॉन</span><span class="map-addr">रहाटगांव रिंग रोड, अमरावती</span>'],
+  ['&amp;hl=en&amp;output=embed" title="Google Maps: Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati"', '&amp;hl=en&amp;output=embed" title="Google Maps: Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati"', '&amp;hl=mr&amp;output=embed" title="Google नकाशा: लोटस इन बटरफ्लाय लॉन, रहाटगाव रिंग रोड, अमरावती"'],
+  ['<span class="map-label">Silver Star Celebration Hall</span><span class="map-addr">Shegaon-Rahatgaon Road, Amravati</span>', '<span class="map-label">Lotus Inn Butterfly Lawn</span><span class="map-addr">Rahatgaon Ring Road, Amravati</span>', '<span class="map-label">लोटस इन बटरफ्लाय लॉन</span><span class="map-addr">रहाटगाव रिंग रोड, अमरावती</span>'],
   ['<span>Wedding &amp; Reception</span></span></h2>', '<span>Reception</span></span></h2>', '<span>स्वागत समारंभ</span></span></h2>'],
   ['<span class="tl-marker" aria-hidden="true">2</span>', '<span class="tl-marker" aria-hidden="true">1</span>', true],
   ['<p class="f-bo" data-reveal="fade">Blessings Only</p>', '<p class="f-bo" data-reveal="fade">Your presence and blessings are requested</p>', '<p class="f-bo" data-reveal="fade">उपस्थित राहून वधू-वरास शुभाशिर्वाद द्यावे ही विनंती.</p>'],
   ['<p class="f-date" data-reveal="up">Friday · 1 January 2027 · 10:30 AM</p>', '<p class="f-date" data-reveal="up">Saturday · 2 January 2027 · 7:00 PM to 11:00 PM</p>', '<p class="f-date" data-reveal="up">शनिवार, दि. ०२ जानेवारी २०२७ · सायंकाळी ०७ ते रात्री ११ वा. पर्यंत</p>'],
-  ['<p class="f-venue" data-reveal="up" style="--d:.1s">Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">Lotus Inn Butterfly Lawn<br>Rahatgaon Ring Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">लोटस इन बटरफ्लाय लॉन<br>रहाटगांव रिंग रोड, अमरावती</p>'],
+  ['<p class="f-venue" data-reveal="up" style="--d:.1s">Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">Lotus Inn Butterfly Lawn<br>Rahatgaon Ring Road, Amravati</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">लोटस इन बटरफ्लाय लॉन<br>रहाटगाव रिंग रोड, अमरावती</p>'],
   ['https://wa.me/919422838237?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Vedant%20and%20Vrishali.', 'https://wa.me/919422838237?text=Hi%2C%20I%20will%20attend%20the%20reception%20of%20Vedant%20and%20Vrishali.', 'https://wa.me/919422838237?text=' + encodeURIComponent("नमस्कार, मी वेदांत व वृषाली यांच्या स्वागत समारंभाला उपस्थित राहीन.")],
   ["  TARGET: Date.UTC(2027, 0, 1, 10, 30) - 5.5 * 3600 * 1000, // 1 January 2027, 10:30 AM IST (+05:30)", "  TARGET: Date.UTC(2027, 0, 2, 19, 0) - 5.5 * 3600 * 1000, // 2 January 2027, 7:00 PM IST (+05:30)", true],
   ["  MAPS_URL: 'https://maps.app.goo.gl/hePZznCq4gRpgGm9A', // Silver Star Celebration Hall, Amravati (given by the couple)", `  MAPS_URL: '${RECEPTION_MAPS}', // Lotus Inn Butterfly Lawn (a Google Maps search made from the printed address)`, true],
@@ -240,8 +240,8 @@ const REC = [
   ["'DTSTART;TZID=Asia/Kolkata:20270101T103000', 'DTEND;TZID=Asia/Kolkata:20270101T143000'", "'DTSTART;TZID=Asia/Kolkata:20270102T190000', 'DTEND;TZID=Asia/Kolkata:20270102T230000'", true],
   ["'PRODID:-//Vedant and Vrishali//Wedding Invitation//EN'", "'PRODID:-//Vedant and Vrishali//Reception Invitation//EN'", true],
   ["'SUMMARY:' + icsEscape('Wedding · Vedant & Vrishali')", "'SUMMARY:' + icsEscape('Welcome Reception · Vedant & Vrishali')", "'SUMMARY:' + icsEscape('स्वागत समारंभ · वेदांत व वृषाली')"],
-  ["'LOCATION:' + icsEscape('Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati')", "'LOCATION:' + icsEscape('Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati')", "'LOCATION:' + icsEscape('लोटस इन बटरफ्लाय लॉन, रहाटगांव रिंग रोड, अमरावती (Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati)')"],
-  ["const desc = 'Blessings Only'", "const desc = 'Welcome Reception & Dinner'", "const desc = 'स्वागत समारंभ व प्रितीभोज'"],
+  ["'LOCATION:' + icsEscape('Silver Star Celebration Hall, Shegaon-Rahatgaon Road, Amravati')", "'LOCATION:' + icsEscape('Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati')", "'LOCATION:' + icsEscape('लोटस इन बटरफ्लाय लॉन, रहाटगाव रिंग रोड, अमरावती (Lotus Inn Butterfly Lawn, Rahatgaon Ring Road, Amravati)')"],
+  ["const desc = 'Blessings Only'", "const desc = 'Welcome Reception & Dinner'", "const desc = 'स्वागत समारंभ व प्रीतीभोज'"],
 ];
 
 /* ---------- helpers ---------- */
@@ -292,7 +292,7 @@ const ALL_EVENTS = [
   { en: "Gondhal", mr: "गोंधळ", date: "29 December 2026", day: "Tuesday", time: "6:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ६.०० वा.", venue: "At Home<br>&ldquo;Kesari&rdquo;, Ambagate, Amravati", mvenue: "निवासस्थान<br>&ldquo;केसरी&rdquo;, अंबागेट, अमरावती" },
   { en: "Mehendi", mr: "मेहंदी", date: "29 December 2026", day: "Tuesday", time: "7:00 PM", mdate: "मंगळवार, दि. २९ डिसेंबर २०२६", mtime: "सायंकाळी ७.०० वा.", venue: "At Home<br>&ldquo;Kesari&rdquo;, Ambagate, Amravati", mvenue: "निवासस्थान<br>&ldquo;केसरी&rdquo;, अंबागेट, अमरावती" },
   { en: "Haldi, Devkundi &amp; Bangle Ceremony", mr: "हळद, देवकुंडी आणि बांगड्या भरणे", date: "30 December 2026", day: "Wednesday", time: null, mdate: "बुधवार, दि. ३० डिसेंबर २०२६", mtime: null, venue: "At Home<br>&ldquo;Kesari&rdquo;, Ambagate, Amravati", mvenue: "निवासस्थान<br>&ldquo;केसरी&rdquo;, अंबागेट, अमरावती" },
-  { en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: null, mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: null, venue: "Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati", mvenue: "सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगांव रोड, अमरावती" },
+  { en: "Sangeet", mr: "संगीत", date: "31 December 2026", day: "Thursday", time: "7:30 PM onwards", mdate: "गुरुवार, दि. ३१ डिसेंबर २०२६", mtime: "सायंकाळी ७.३० वा. पासून", venue: "Silver Star Celebration Hall<br>Shegaon-Rahatgaon Road, Amravati", mvenue: "सिल्वर स्टार सेलीब्रेशन हॉल<br>शेगाव-रहाटगाव रोड, अमरावती" },
 ];
 const ORN = '<span class="ev-orn" aria-hidden="true"><i></i></span>';
 const FN = '<h3 class="tl-fn" style="margin:0;font-weight:400">';
