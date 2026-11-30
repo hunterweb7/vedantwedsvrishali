@@ -109,7 +109,7 @@ const MR = [
 
   // 5.5 countdown
   ['<p class="eyebrow" data-reveal="fade">Save the Date</p>', '<p class="eyebrow" data-reveal="fade">विवाह मुहूर्त</p>'],
-  ['<span>Counting Down</span></span></h2>', '<span>उलटी गणती</span></span></h2>'],
+  ['<span>Counting Down</span></span></h2>', '<span>आनंदोत्सुकता</span></span></h2>'],
   ['<span class="cd-lab">Days</span>', '<span class="cd-lab">दिवस</span>'],
   ['<span class="cd-lab">Hours</span>', '<span class="cd-lab">तास</span>'],
   ['<span class="cd-lab">Minutes</span>', '<span class="cd-lab">मिनिटे</span>'],
